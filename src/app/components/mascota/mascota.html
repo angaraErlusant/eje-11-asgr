@@ -1,0 +1,57 @@
+<div class="container">
+    <br>
+    <h1>Mantenimiento de mascotas</h1>
+    <br>
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Datos de la mascota</h5>
+            Ingresa los datos de la mascota que quieres registrar
+            <br><br>
+            <form>
+                <input type="hidden" id="idMascota" [(ngModel)]="mascota.id" name="idMascota">
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="nombre" aria-describedby="nombreHelp"
+                        [(ngModel)]="mascota.nombre" name="nombre">
+                    <div id="nombreHelp" class="form-text">Ingresa el nombre de tu mascota.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="edad" class="form-label">Edad</label>
+                    <input type="number" class="form-control" id="edad" aria-describedby="edadHelp"
+                        [(ngModel)]="mascota.edad" name="edad">
+                    <div id="edadHelp" class="form-text">Ingresa la edad de tu mascota en años</div>
+                </div>
+                <button type="button" class="btn btn-success" (click)="guardar()">{{ enEdicion ? 'Editar' : 'Guardar'
+                    }}</button>
+            </form>
+            <br>
+            <h2>Listado de mascotas</h2>
+            <br>
+            <table class="table table-hover table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Edad</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (mascota of mascotas; track mascota.id) {
+                    <tr>
+                        <th scope="row">{{ mascota.id }}</th>
+                        <td>{{ mascota.nombre }}</td>
+                        <td>{{ mascota.edad }}</td>
+                        <td>
+                            <button type="button" class="btn btn-primary" style="margin-right: 10px;"
+                                (click)="actualizar(mascota)">Editar</button>
+                            <button type="button" class="btn btn-danger"
+                                (click)="eliminar(mascota.id)">Eliminar</button>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
